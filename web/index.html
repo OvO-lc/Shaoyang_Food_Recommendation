@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>邵阳美食 · 个性化口味推荐与美食文化地图</title>
+  <meta name="description" content="基于开源向量嵌入的邵阳本地美食个性化推荐系统：口味匹配打分、交互美食地图、游览路线、美食文化介绍、对照实验与幻觉校验。" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+        integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <!-- ===== 顶部导航 ===== -->
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo">邵</div>
+      <div class="brand-text">
+        <h1>邵阳美食 · 个性化口味推荐</h1>
+        <p>向量嵌入匹配 · 交互美食地图 · 风土文化 · 幻觉校验</p>
+      </div>
+    </div>
+    <nav class="tabs" id="tabs">
+      <button class="tab active" data-tab="recommend">智能推荐</button>
+      <button class="tab" data-tab="map">美食地图</button>
+      <button class="tab" data-tab="data">数据看板</button>
+      <button class="tab" data-tab="eval">对照实验</button>
+      <button class="tab" data-tab="halluc">幻觉校验</button>
+      <button class="tab" data-tab="about">关于/参考</button>
+    </nav>
+    <div class="top-badges" id="top-badges"></div>
+  </header>
+
+  <main id="app">
+    <!-- ============ 推荐 ============ -->
+    <section class="panel active" id="panel-recommend">
+      <div class="recommend-layout">
+        <aside class="pref-card">
+          <h2>告诉我你的口味</h2>
+          <div class="pref-group">
+            <label class="pref-label">辣度偏好</label>
+            <div class="segmented" id="spicy-seg"></div>
+          </div>
+          <div class="pref-group">
+            <label class="pref-label">口味标签 <span class="hint">可多选</span></label>
+            <div class="chips" id="taste-chips"></div>
+          </div>
+          <div class="pref-group">
+            <label class="pref-label">想吃的品类 <span class="hint">可多选，不选=全部</span></label>
+            <div class="chips" id="category-chips"></div>
+          </div>
+          <div class="pref-group">
+            <label class="pref-label">人均预算上限：<b id="budget-val">不限</b></label>
+            <input type="range" id="budget" min="0" max="150" step="5" value="0" />
+            <div class="range-scale"><span>不限</span><span>¥150</span></div>
+          </div>
+          <div class="pref-group">
+            <label class="pref-label">性价比优先程度：<b id="value-val">均衡</b></label>
+            <input type="range" id="value-priority" min="0" max="100" step="5" value="50" />
+            <div class="range-scale"><span>重口味契合</span><span>重性价比</span></div>
+          </div>
+          <div class="pref-group">
+            <label class="pref-label">自由描述 <span class="hint">可留空</span></label>
+            <input type="text" id="free-text" class="text-input" placeholder="例：想吃热乎的汤粉，最好有牛肉" />
+          </div>
+          <div class="pref-actions">
+            <button class="btn-primary" id="btn-recommend">生成推荐</button>
+            <button class="btn-ghost" id="btn-reset">重置</button>
+          </div>
+          <div class="pref-meta" id="pref-meta"></div>
+        </aside>
+
+        <div class="results-area">
+          <div class="results-head" id="results-head">
+            <h2>推荐结果</h2>
+            <p class="muted">设置左侧偏好后点击「生成推荐」，结果按综合得分从高到低。</p>
+          </div>
+          <div class="weights-bar" id="weights-bar"></div>
+          <div class="result-grid" id="result-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 地图 ============ -->
+    <section class="panel" id="panel-map">
+      <div class="map-layout">
+        <div class="map-side">
+          <div class="map-controls">
+            <h2>美食地图</h2>
+            <p class="muted small">点击地图标记查看门店与风土文化；生成推荐后会绘制个性化游览路线。</p>
+            <div class="map-filter">
+              <label class="switch"><input type="checkbox" id="filter-only-rec" /> 只看推荐门店</label>
+            </div>
+            <div class="chips small" id="map-cat-chips"></div>
+            <div class="map-legend" id="map-legend"></div>
+            <div class="route-box" id="route-box"></div>
+          </div>
+          <div class="map-list" id="map-list"></div>
+        </div>
+        <div id="leaflet-map" class="map-canvas"></div>
+      </div>
+    </section>
+
+    <!-- ============ 数据看板 ============ -->
+    <section class="panel" id="panel-data">
+      <div class="kpi-row" id="kpi-row"></div>
+      <div class="charts-row">
+        <div class="chart-card"><h3>品类分布</h3><div id="chart-category"></div></div>
+        <div class="chart-card"><h3>区县分布</h3><div id="chart-district"></div></div>
+        <div class="chart-card"><h3>核验状态</h3><div id="chart-verify"></div></div>
+        <div class="chart-card"><h3>字段覆盖率</h3><div id="chart-coverage"></div></div>
+      </div>
+      <div class="table-card">
+        <div class="table-head">
+          <h3>门店数据表</h3>
+          <div class="table-tools">
+            <input type="text" id="table-search" class="text-input" placeholder="搜索店名 / 区县 / 菜品…" />
+            <select id="table-cat" class="select"></select>
+          </div>
+        </div>
+        <div class="table-wrap"><table id="store-table"><thead></thead><tbody></tbody></table></div>
+      </div>
+    </section>
+
+    <!-- ============ 对照实验 ============ -->
+    <section class="panel" id="panel-eval">
+      <div class="section-intro">
+        <h2>对照实验：向量推荐 vs 传统关键词检索</h2>
+        <p class="muted" id="eval-metric"></p>
+      </div>
+      <div class="eval-grid">
+        <div class="chart-card wide"><h3>各方法指标对比（Top-5 平均）</h3><div id="chart-eval"></div></div>
+      </div>
+      <div class="table-card">
+        <h3>指标汇总表</h3>
+        <div class="table-wrap"><table id="eval-table"><thead></thead><tbody></tbody></table></div>
+      </div>
+      <div class="caveat" id="eval-caveat"></div>
+      <div class="table-card">
+        <h3>逐查询明细（可展开）</h3>
+        <div id="eval-perquery"></div>
+      </div>
+    </section>
+
+    <!-- ============ 幻觉校验 ============ -->
+    <section class="panel" id="panel-halluc">
+      <div class="section-intro">
+        <h2>大模型美食信息幻觉风险评估与校验</h2>
+        <p class="muted" id="halluc-def"></p>
+      </div>
+      <div class="risk-row" id="risk-row"></div>
+      <div class="table-card">
+        <h3>校验方案（七步）</h3>
+        <ol class="scheme-list" id="scheme-list"></ol>
+      </div>
+      <div class="table-card">
+        <h3>逐条 Claim 自动校验示例</h3>
+        <div class="table-wrap"><table id="claim-table"><thead></thead><tbody></tbody></table></div>
+      </div>
+    </section>
+
+    <!-- ============ 关于 ============ -->
+    <section class="panel" id="panel-about">
+      <div class="about-grid">
+        <div class="about-card">
+          <h2>项目说明</h2>
+          <p>本系统在已有的邵阳美食数据集基础上，实现「开源向量嵌入 + 个性化口味匹配打分」，并配套交互美食地图、游览路线、风土文化介绍、对照实验与幻觉校验方案。全部能力可在离线环境运行（向量嵌入内置离线实现，大模型为可选增强）。</p>
+          <h3>技术要点</h3>
+          <ul class="about-list" id="about-tech"></ul>
+          <h3>数据说明与局限</h3>
+          <ul class="about-list">
+            <li>仅采集商户公开信息，未采集任何顾客个人信息（已脱敏）。</li>
+            <li>价格、营业状态具时效性，缺失一律留空、不猜测；坐标为 WGS-84 展示，GCJ-02 近似反算，坐标系不明者已标注。</li>
+            <li>相关性评估为规则派生代理评估，正式上线需补充真人标注与线下复核。</li>
+          </ul>
+        </div>
+        <div class="about-card">
+          <h2>参考文献</h2>
+          <ol class="ref-list" id="ref-list"></ol>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast"></div>
+
+  <!-- 门店文化弹窗 -->
+  <div class="modal-mask" id="modal-mask">
+    <div class="modal">
+      <button class="modal-close" id="modal-close">×</button>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+          integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <script src="/js/app.js"></script>
+</body>
+</html>

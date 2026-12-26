@@ -1,0 +1,27 @@
+邵阳美食数据集字段说明
+
+raw_food_data.csv
+- store_id：门店唯一编号，例如 SY001
+- store_name：门店名称，必须对应具体门店/分店
+- food_name：采集的代表菜品或食品
+- food_category：地方菜/小吃/米粉/特产零售/其他
+- district_county：所在区县（如大祥区、双清区、隆回县、武冈市等）
+- town_street：乡镇或街道
+- detailed_address：可导航的详细地址
+- per_capita_price_cny：人均价格，人民币数值；未知时留空，不得猜测
+- price_source：价格来源及采集日期
+- taste_features：口味描述，如香辣、烟熏、咸鲜、酸辣等
+- spiciness_level：不辣/微辣/中辣/重辣/可调整/未知
+- signature_dishes：代表菜品
+- local_culture_background：有来源支持的地方风土/饮食文化背景
+- latitude、longitude：经核验的坐标；未知时留空
+- business_status：营业/暂停营业/歇业/未知
+- source_name、source_url：信息来源名称和链接
+- verification_status：待核验/部分核验/已核验/无法核验
+- verification_date：核验日期
+- privacy_notes：仅记录脱敏说明，不收集顾客个人信息
+- remarks：其他说明
+
+manual_verification.csv
+逐店记录地址、价格、菜品、文化介绍和地图坐标的核验情况。
+价格、营业状态和门店地址具有时效性，必须记录来源和核验日期。

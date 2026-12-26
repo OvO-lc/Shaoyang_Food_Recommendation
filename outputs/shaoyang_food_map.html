@@ -1,0 +1,1064 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_4440f44df4a2603043fc6cb483872c46 {
+                    position: relative;
+                    width: 100.0vw;
+                    height: 100.0vh;
+
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>/*
+ * Glyphicons Halflings -- the icon font used by folium's default Awesome Markers
+ * (Icon(prefix="glyphicon")). Extracted from Bootstrap 3's glyphicon rules only.
+ *
+ * folium previously loaded netdna's bootstrap-glyphicons.css, which despite its
+ * name ships a full Bootstrap-3 base stylesheet (normalize reset + global `body`
+ * rules) that leaked onto the host page (GH-1820). This file provides just the
+ * @font-face and .glyphicon/.glyphicon-* rules needed for the markers, with no
+ * page-wide side effects. Font files are served from jsDelivr.
+ */
+@font-face{font-family:'Glyphicons Halflings';src:url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.eot');src:url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.eot?#iefix') format('embedded-opentype'),url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.woff') format('woff'),url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.ttf') format('truetype'),url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.svg#glyphicons-halflingsregular') format('svg');}.glyphicon{position:relative;top:1px;display:inline-block;font-family:'Glyphicons Halflings';font-style:normal;font-weight:normal;line-height:1;-webkit-font-smoothing:antialiased;}
+.glyphicon-asterisk:before{content:"\2a";}
+.glyphicon-plus:before{content:"\2b";}
+.glyphicon-euro:before{content:"\20ac";}
+.glyphicon-minus:before{content:"\2212";}
+.glyphicon-cloud:before{content:"\2601";}
+.glyphicon-envelope:before{content:"\2709";}
+.glyphicon-pencil:before{content:"\270f";}
+.glyphicon-glass:before{content:"\e001";}
+.glyphicon-music:before{content:"\e002";}
+.glyphicon-search:before{content:"\e003";}
+.glyphicon-heart:before{content:"\e005";}
+.glyphicon-star:before{content:"\e006";}
+.glyphicon-star-empty:before{content:"\e007";}
+.glyphicon-user:before{content:"\e008";}
+.glyphicon-film:before{content:"\e009";}
+.glyphicon-th-large:before{content:"\e010";}
+.glyphicon-th:before{content:"\e011";}
+.glyphicon-th-list:before{content:"\e012";}
+.glyphicon-ok:before{content:"\e013";}
+.glyphicon-remove:before{content:"\e014";}
+.glyphicon-zoom-in:before{content:"\e015";}
+.glyphicon-zoom-out:before{content:"\e016";}
+.glyphicon-off:before{content:"\e017";}
+.glyphicon-signal:before{content:"\e018";}
+.glyphicon-cog:before{content:"\e019";}
+.glyphicon-trash:before{content:"\e020";}
+.glyphicon-home:before{content:"\e021";}
+.glyphicon-file:before{content:"\e022";}
+.glyphicon-time:before{content:"\e023";}
+.glyphicon-road:before{content:"\e024";}
+.glyphicon-download-alt:before{content:"\e025";}
+.glyphicon-download:before{content:"\e026";}
+.glyphicon-upload:before{content:"\e027";}
+.glyphicon-inbox:before{content:"\e028";}
+.glyphicon-play-circle:before{content:"\e029";}
+.glyphicon-repeat:before{content:"\e030";}
+.glyphicon-refresh:before{content:"\e031";}
+.glyphicon-list-alt:before{content:"\e032";}
+.glyphicon-flag:before{content:"\e034";}
+.glyphicon-headphones:before{content:"\e035";}
+.glyphicon-volume-off:before{content:"\e036";}
+.glyphicon-volume-down:before{content:"\e037";}
+.glyphicon-volume-up:before{content:"\e038";}
+.glyphicon-qrcode:before{content:"\e039";}
+.glyphicon-barcode:before{content:"\e040";}
+.glyphicon-tag:before{content:"\e041";}
+.glyphicon-tags:before{content:"\e042";}
+.glyphicon-book:before{content:"\e043";}
+.glyphicon-print:before{content:"\e045";}
+.glyphicon-font:before{content:"\e047";}
+.glyphicon-bold:before{content:"\e048";}
+.glyphicon-italic:before{content:"\e049";}
+.glyphicon-text-height:before{content:"\e050";}
+.glyphicon-text-width:before{content:"\e051";}
+.glyphicon-align-left:before{content:"\e052";}
+.glyphicon-align-center:before{content:"\e053";}
+.glyphicon-align-right:before{content:"\e054";}
+.glyphicon-align-justify:before{content:"\e055";}
+.glyphicon-list:before{content:"\e056";}
+.glyphicon-indent-left:before{content:"\e057";}
+.glyphicon-indent-right:before{content:"\e058";}
+.glyphicon-facetime-video:before{content:"\e059";}
+.glyphicon-picture:before{content:"\e060";}
+.glyphicon-map-marker:before{content:"\e062";}
+.glyphicon-adjust:before{content:"\e063";}
+.glyphicon-tint:before{content:"\e064";}
+.glyphicon-edit:before{content:"\e065";}
+.glyphicon-share:before{content:"\e066";}
+.glyphicon-check:before{content:"\e067";}
+.glyphicon-move:before{content:"\e068";}
+.glyphicon-step-backward:before{content:"\e069";}
+.glyphicon-fast-backward:before{content:"\e070";}
+.glyphicon-backward:before{content:"\e071";}
+.glyphicon-play:before{content:"\e072";}
+.glyphicon-pause:before{content:"\e073";}
+.glyphicon-stop:before{content:"\e074";}
+.glyphicon-forward:before{content:"\e075";}
+.glyphicon-fast-forward:before{content:"\e076";}
+.glyphicon-step-forward:before{content:"\e077";}
+.glyphicon-eject:before{content:"\e078";}
+.glyphicon-chevron-left:before{content:"\e079";}
+.glyphicon-chevron-right:before{content:"\e080";}
+.glyphicon-plus-sign:before{content:"\e081";}
+.glyphicon-minus-sign:before{content:"\e082";}
+.glyphicon-remove-sign:before{content:"\e083";}
+.glyphicon-ok-sign:before{content:"\e084";}
+.glyphicon-question-sign:before{content:"\e085";}
+.glyphicon-info-sign:before{content:"\e086";}
+.glyphicon-screenshot:before{content:"\e087";}
+.glyphicon-remove-circle:before{content:"\e088";}
+.glyphicon-ok-circle:before{content:"\e089";}
+.glyphicon-ban-circle:before{content:"\e090";}
+.glyphicon-arrow-left:before{content:"\e091";}
+.glyphicon-arrow-right:before{content:"\e092";}
+.glyphicon-arrow-up:before{content:"\e093";}
+.glyphicon-arrow-down:before{content:"\e094";}
+.glyphicon-share-alt:before{content:"\e095";}
+.glyphicon-resize-full:before{content:"\e096";}
+.glyphicon-resize-small:before{content:"\e097";}
+.glyphicon-exclamation-sign:before{content:"\e101";}
+.glyphicon-gift:before{content:"\e102";}
+.glyphicon-leaf:before{content:"\e103";}
+.glyphicon-eye-open:before{content:"\e105";}
+.glyphicon-eye-close:before{content:"\e106";}
+.glyphicon-warning-sign:before{content:"\e107";}
+.glyphicon-plane:before{content:"\e108";}
+.glyphicon-random:before{content:"\e110";}
+.glyphicon-comment:before{content:"\e111";}
+.glyphicon-magnet:before{content:"\e112";}
+.glyphicon-chevron-up:before{content:"\e113";}
+.glyphicon-chevron-down:before{content:"\e114";}
+.glyphicon-retweet:before{content:"\e115";}
+.glyphicon-shopping-cart:before{content:"\e116";}
+.glyphicon-folder-close:before{content:"\e117";}
+.glyphicon-folder-open:before{content:"\e118";}
+.glyphicon-resize-vertical:before{content:"\e119";}
+.glyphicon-resize-horizontal:before{content:"\e120";}
+.glyphicon-hdd:before{content:"\e121";}
+.glyphicon-bullhorn:before{content:"\e122";}
+.glyphicon-certificate:before{content:"\e124";}
+.glyphicon-thumbs-up:before{content:"\e125";}
+.glyphicon-thumbs-down:before{content:"\e126";}
+.glyphicon-hand-right:before{content:"\e127";}
+.glyphicon-hand-left:before{content:"\e128";}
+.glyphicon-hand-up:before{content:"\e129";}
+.glyphicon-hand-down:before{content:"\e130";}
+.glyphicon-circle-arrow-right:before{content:"\e131";}
+.glyphicon-circle-arrow-left:before{content:"\e132";}
+.glyphicon-circle-arrow-up:before{content:"\e133";}
+.glyphicon-circle-arrow-down:before{content:"\e134";}
+.glyphicon-globe:before{content:"\e135";}
+.glyphicon-tasks:before{content:"\e137";}
+.glyphicon-filter:before{content:"\e138";}
+.glyphicon-fullscreen:before{content:"\e140";}
+.glyphicon-dashboard:before{content:"\e141";}
+.glyphicon-heart-empty:before{content:"\e143";}
+.glyphicon-link:before{content:"\e144";}
+.glyphicon-phone:before{content:"\e145";}
+.glyphicon-usd:before{content:"\e148";}
+.glyphicon-gbp:before{content:"\e149";}
+.glyphicon-sort:before{content:"\e150";}
+.glyphicon-sort-by-alphabet:before{content:"\e151";}
+.glyphicon-sort-by-alphabet-alt:before{content:"\e152";}
+.glyphicon-sort-by-order:before{content:"\e153";}
+.glyphicon-sort-by-order-alt:before{content:"\e154";}
+.glyphicon-sort-by-attributes:before{content:"\e155";}
+.glyphicon-sort-by-attributes-alt:before{content:"\e156";}
+.glyphicon-unchecked:before{content:"\e157";}
+.glyphicon-expand:before{content:"\e158";}
+.glyphicon-collapse-down:before{content:"\e159";}
+.glyphicon-collapse-up:before{content:"\e160";}
+.glyphicon-log-in:before{content:"\e161";}
+.glyphicon-flash:before{content:"\e162";}
+.glyphicon-log-out:before{content:"\e163";}
+.glyphicon-new-window:before{content:"\e164";}
+.glyphicon-record:before{content:"\e165";}
+.glyphicon-save:before{content:"\e166";}
+.glyphicon-open:before{content:"\e167";}
+.glyphicon-saved:before{content:"\e168";}
+.glyphicon-import:before{content:"\e169";}
+.glyphicon-export:before{content:"\e170";}
+.glyphicon-send:before{content:"\e171";}
+.glyphicon-floppy-disk:before{content:"\e172";}
+.glyphicon-floppy-saved:before{content:"\e173";}
+.glyphicon-floppy-remove:before{content:"\e174";}
+.glyphicon-floppy-save:before{content:"\e175";}
+.glyphicon-floppy-open:before{content:"\e176";}
+.glyphicon-credit-card:before{content:"\e177";}
+.glyphicon-transfer:before{content:"\e178";}
+.glyphicon-cutlery:before{content:"\e179";}
+.glyphicon-header:before{content:"\e180";}
+.glyphicon-compressed:before{content:"\e181";}
+.glyphicon-earphone:before{content:"\e182";}
+.glyphicon-phone-alt:before{content:"\e183";}
+.glyphicon-tower:before{content:"\e184";}
+.glyphicon-stats:before{content:"\e185";}
+.glyphicon-sd-video:before{content:"\e186";}
+.glyphicon-hd-video:before{content:"\e187";}
+.glyphicon-subtitles:before{content:"\e188";}
+.glyphicon-sound-stereo:before{content:"\e189";}
+.glyphicon-sound-dolby:before{content:"\e190";}
+.glyphicon-sound-5-1:before{content:"\e191";}
+.glyphicon-sound-6-1:before{content:"\e192";}
+.glyphicon-sound-7-1:before{content:"\e193";}
+.glyphicon-copyright-mark:before{content:"\e194";}
+.glyphicon-registration-mark:before{content:"\e195";}
+.glyphicon-cloud-download:before{content:"\e197";}
+.glyphicon-cloud-upload:before{content:"\e198";}
+.glyphicon-tree-conifer:before{content:"\e199";}
+.glyphicon-tree-deciduous:before{content:"\e200";}
+.glyphicon-briefcase:before{content:"\1f4bc";}
+.glyphicon-calendar:before{content:"\1f4c5";}
+.glyphicon-pushpin:before{content:"\1f4cc";}
+.glyphicon-paperclip:before{content:"\1f4ce";}
+.glyphicon-camera:before{content:"\1f4f7";}
+.glyphicon-lock:before{content:"\1f512";}
+.glyphicon-bell:before{content:"\1f514";}
+.glyphicon-bookmark:before{content:"\1f516";}
+.glyphicon-fire:before{content:"\1f525";}
+.glyphicon-wrench:before{content:"\1f527";}
+</style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.1.0/leaflet.markercluster.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.1.0/MarkerCluster.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.1.0/MarkerCluster.Default.css"/>
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+</head>
+<body>
+    
+    
+    <div style="
+        position: fixed;
+        top: 10px;
+        left: 50%;
+        transform: translateX(-50%);
+        z-index: 9999;
+        background-color: white;
+        padding: 10px 20px;
+        border-radius: 6px;
+        box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+        font-size: 18px;
+        font-weight: bold;
+    ">
+        邵阳市特色美食门店分布地图
+    </div>
+    
+    
+    <div style="
+        position: fixed;
+        bottom: 30px;
+        left: 30px;
+        z-index: 9999;
+        background-color: white;
+        padding: 12px;
+        border: 1px solid #999;
+        border-radius: 5px;
+        font-size: 13px;
+    ">
+
+        <b>门店坐标核验状态</b><br><br>
+
+        <span style="color:green;">●</span>
+        已核验<br>
+
+        <span style="color:orange;">●</span>
+        待核验<br>
+
+    </div>
+    
+    
+            <div class="folium-map" id="map_4440f44df4a2603043fc6cb483872c46" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_4440f44df4a2603043fc6cb483872c46 = L.map(
+                "map_4440f44df4a2603043fc6cb483872c46",
+                {
+                    center: [27.2389, 111.462],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 10,
+  "zoomControl": true,
+  "preferCanvas": false,
+}
+
+                }
+            );
+            L.control.scale().addTo(map_4440f44df4a2603043fc6cb483872c46);
+
+            
+
+        
+    
+            var tile_layer_5da34a0973b444f109da982e8c0c62d2 = L.tileLayer(
+                "https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}",
+                {
+  "minZoom": 0,
+  "maxZoom": 18,
+  "maxNativeZoom": 18,
+  "noWrap": false,
+  "attribution": "Tiles \u00a9 Esri",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_5da34a0973b444f109da982e8c0c62d2.addTo(map_4440f44df4a2603043fc6cb483872c46);
+        
+    
+            var tile_layer_b7e79533fb936de5a8b1199f859f7a5f = L.tileLayer(
+                "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 18,
+  "maxNativeZoom": 18,
+  "noWrap": false,
+  "attribution": "\u00a9 OpenStreetMap contributors",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            var marker_cluster_18d42376fd76a750fd46fa21e7b20bc1 = L.markerClusterGroup(
+                {
+  "showCoverageOnHover": false,
+  "maxClusterRadius": 45,
+}
+            );
+        
+    
+            var marker_836f9e54af0d47ec64c25e996ad72560 = L.marker(
+                [27.228646028154028, 111.42920720919646],
+                {
+}
+            ).addTo(marker_cluster_18d42376fd76a750fd46fa21e7b20bc1);
+        
+    
+            var icon_be5a4a37ffb29905b582a295770e5813 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "orange",
+  "iconColor": "white",
+  "icon": "cutlery",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_40abb0fd63d3086f823f6f38912365ca = L.popup({
+  "maxWidth": 330,
+});
+
+        
+            
+                var html_b42210679632a9d80f6b6061605d4845 = $(`<div id="html_b42210679632a9d80f6b6061605d4845" style="width: 100.0%; height: 100.0%;">     <div style="width:280px;font-family:Arial,sans-serif;">          <h3 style="color:#2c5f8a;">             向氏血鸭(大祥店)         </h3>          <hr>          <b>门店编号：</b>SY002<br>          <b>代表美食：</b>暂无<br>          <b>美食类别：</b>暂无<br>          <b>所属区县：</b>大祥区<br>          <b>详细地址：</b>魏源·西苑一品西门北60米（敏州西路/迎春路附近）<br>          <hr>          <b>纬度：</b>27.228646<br>          <b>经度：</b>111.429207<br>          <b>坐标系：</b>WGS-84<br>          <b>核验状态：</b>待核验<br>          <b>坐标来源：</b>查号吧；360地图      </div>     </div>`)[0];
+                popup_40abb0fd63d3086f823f6f38912365ca.setContent(html_b42210679632a9d80f6b6061605d4845);
+            
+        
+
+        marker_836f9e54af0d47ec64c25e996ad72560.bindPopup(popup_40abb0fd63d3086f823f6f38912365ca)
+        ;
+
+        
+    
+    
+            marker_836f9e54af0d47ec64c25e996ad72560.bindTooltip(
+                `<div>
+                     向氏血鸭(大祥店)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_836f9e54af0d47ec64c25e996ad72560.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_836f9e54af0d47ec64c25e996ad72560.setIcon(icon_be5a4a37ffb29905b582a295770e5813);
+            
+    
+            var marker_81d61304b70659aed24044c9816588e2 = L.marker(
+                [27.236750174674476, 111.46069807026434],
+                {
+}
+            ).addTo(marker_cluster_18d42376fd76a750fd46fa21e7b20bc1);
+        
+    
+            var icon_ee80e8954616aeafb29bd2b067729960 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "orange",
+  "iconColor": "white",
+  "icon": "cutlery",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_0888c52b0e4c6b69e17f72f4f60063f1 = L.popup({
+  "maxWidth": 330,
+});
+
+        
+            
+                var html_8b7f9c50cf6803e788c06b1115e920bb = $(`<div id="html_8b7f9c50cf6803e788c06b1115e920bb" style="width: 100.0%; height: 100.0%;">     <div style="width:280px;font-family:Arial,sans-serif;">          <h3 style="color:#2c5f8a;">             回民餐厅(红旗路店)         </h3>          <hr>          <b>门店编号：</b>SY003<br>          <b>代表美食：</b>暂无<br>          <b>美食类别：</b>暂无<br>          <b>所属区县：</b>大祥区<br>          <b>详细地址：</b>红旗路189号<br>          <hr>          <b>纬度：</b>27.236750<br>          <b>经度：</b>111.460698<br>          <b>坐标系：</b>WGS-84<br>          <b>核验状态：</b>待核验<br>          <b>坐标来源：</b>360地图；携程；邵阳市人民政府      </div>     </div>`)[0];
+                popup_0888c52b0e4c6b69e17f72f4f60063f1.setContent(html_8b7f9c50cf6803e788c06b1115e920bb);
+            
+        
+
+        marker_81d61304b70659aed24044c9816588e2.bindPopup(popup_0888c52b0e4c6b69e17f72f4f60063f1)
+        ;
+
+        
+    
+    
+            marker_81d61304b70659aed24044c9816588e2.bindTooltip(
+                `<div>
+                     回民餐厅(红旗路店)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_81d61304b70659aed24044c9816588e2.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_81d61304b70659aed24044c9816588e2.setIcon(icon_ee80e8954616aeafb29bd2b067729960);
+            
+    
+            var marker_d28099f7fe399bfbd66e316417a773da = L.marker(
+                [27.240817061282513, 111.45580730343579],
+                {
+}
+            ).addTo(marker_cluster_18d42376fd76a750fd46fa21e7b20bc1);
+        
+    
+            var icon_144c2b69756436bd24d548d193f9b6ba = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "orange",
+  "iconColor": "white",
+  "icon": "cutlery",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_da30e6f756e5aef43320f5839fc94b09 = L.popup({
+  "maxWidth": 330,
+});
+
+        
+            
+                var html_9397909f0681645ce840f42e8b557243 = $(`<div id="html_9397909f0681645ce840f42e8b557243" style="width: 100.0%; height: 100.0%;">     <div style="width:280px;font-family:Arial,sans-serif;">          <h3 style="color:#2c5f8a;">             宝隆和(城北路店)         </h3>          <hr>          <b>门店编号：</b>SY004<br>          <b>代表美食：</b>暂无<br>          <b>美食类别：</b>暂无<br>          <b>所属区县：</b>大祥区<br>          <b>详细地址：</b>城北路362号<br>          <hr>          <b>纬度：</b>27.240817<br>          <b>经度：</b>111.455807<br>          <b>坐标系：</b>WGS-84<br>          <b>核验状态：</b>待核验<br>          <b>坐标来源：</b>启信宝；邵阳市人民政府；360地图；Trip.com      </div>     </div>`)[0];
+                popup_da30e6f756e5aef43320f5839fc94b09.setContent(html_9397909f0681645ce840f42e8b557243);
+            
+        
+
+        marker_d28099f7fe399bfbd66e316417a773da.bindPopup(popup_da30e6f756e5aef43320f5839fc94b09)
+        ;
+
+        
+    
+    
+            marker_d28099f7fe399bfbd66e316417a773da.bindTooltip(
+                `<div>
+                     宝隆和(城北路店)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_d28099f7fe399bfbd66e316417a773da.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_d28099f7fe399bfbd66e316417a773da.setIcon(icon_144c2b69756436bd24d548d193f9b6ba);
+            
+    
+            var marker_f77d3aa0959ee86b42fcb39aa359f04f = L.marker(
+                [27.22441338260807, 111.43689668073085],
+                {
+}
+            ).addTo(marker_cluster_18d42376fd76a750fd46fa21e7b20bc1);
+        
+    
+            var icon_d080331898dcde3f89d06d7403de53a8 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "orange",
+  "iconColor": "white",
+  "icon": "cutlery",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_643ae2ea1edeb370efa152af6d001e40 = L.popup({
+  "maxWidth": 330,
+});
+
+        
+            
+                var html_44a35749b15b67d14c72342e458fde23 = $(`<div id="html_44a35749b15b67d14c72342e458fde23" style="width: 100.0%; height: 100.0%;">     <div style="width:280px;font-family:Arial,sans-serif;">          <h3 style="color:#2c5f8a;">             苏记回民粉面店(敏州店)         </h3>          <hr>          <b>门店编号：</b>SY006<br>          <b>代表美食：</b>暂无<br>          <b>美食类别：</b>暂无<br>          <b>所属区县：</b>大祥区<br>          <b>详细地址：</b>敏州西路林苑小区13号门面<br>          <hr>          <b>纬度：</b>27.224413<br>          <b>经度：</b>111.436897<br>          <b>坐标系：</b>WGS-84<br>          <b>核验状态：</b>待核验<br>          <b>坐标来源：</b>360地图；邵阳市人民政府；Trip.com      </div>     </div>`)[0];
+                popup_643ae2ea1edeb370efa152af6d001e40.setContent(html_44a35749b15b67d14c72342e458fde23);
+            
+        
+
+        marker_f77d3aa0959ee86b42fcb39aa359f04f.bindPopup(popup_643ae2ea1edeb370efa152af6d001e40)
+        ;
+
+        
+    
+    
+            marker_f77d3aa0959ee86b42fcb39aa359f04f.bindTooltip(
+                `<div>
+                     苏记回民粉面店(敏州店)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_f77d3aa0959ee86b42fcb39aa359f04f.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_f77d3aa0959ee86b42fcb39aa359f04f.setIcon(icon_d080331898dcde3f89d06d7403de53a8);
+            
+    
+            var marker_47398ea44013524948f8c41063c05492 = L.marker(
+                [27.240048391813, 111.47438550747489],
+                {
+}
+            ).addTo(marker_cluster_18d42376fd76a750fd46fa21e7b20bc1);
+        
+    
+            var icon_17151b50c751db603614f177aad02c2d = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "orange",
+  "iconColor": "white",
+  "icon": "cutlery",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_80791edcc24bf8106f3f42db7bba56bc = L.popup({
+  "maxWidth": 330,
+});
+
+        
+            
+                var html_341c6f79bdba72d9a459c61663230aae = $(`<div id="html_341c6f79bdba72d9a459c61663230aae" style="width: 100.0%; height: 100.0%;">     <div style="width:280px;font-family:Arial,sans-serif;">          <h3 style="color:#2c5f8a;">             宝隆和米粉(悦中心店)         </h3>          <hr>          <b>门店编号：</b>SY008<br>          <b>代表美食：</b>暂无<br>          <b>美食类别：</b>暂无<br>          <b>所属区县：</b>双清区<br>          <b>详细地址：</b>五一南路步行街C栋<br>          <hr>          <b>纬度：</b>27.240048<br>          <b>经度：</b>111.474386<br>          <b>坐标系：</b>WGS-84<br>          <b>核验状态：</b>待核验<br>          <b>坐标来源：</b>天眼查；邵阳市人民政府；360地图      </div>     </div>`)[0];
+                popup_80791edcc24bf8106f3f42db7bba56bc.setContent(html_341c6f79bdba72d9a459c61663230aae);
+            
+        
+
+        marker_47398ea44013524948f8c41063c05492.bindPopup(popup_80791edcc24bf8106f3f42db7bba56bc)
+        ;
+
+        
+    
+    
+            marker_47398ea44013524948f8c41063c05492.bindTooltip(
+                `<div>
+                     宝隆和米粉(悦中心店)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_47398ea44013524948f8c41063c05492.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_47398ea44013524948f8c41063c05492.setIcon(icon_17151b50c751db603614f177aad02c2d);
+            
+    
+            var marker_57b0ceb9da40aca1389635a0442bacec = L.marker(
+                [27.247335516980527, 111.45066965681674],
+                {
+}
+            ).addTo(marker_cluster_18d42376fd76a750fd46fa21e7b20bc1);
+        
+    
+            var icon_8d59299dba637dd2a27141a93099261b = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "orange",
+  "iconColor": "white",
+  "icon": "cutlery",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_964cf97c73933bf1d2035ca90a549646 = L.popup({
+  "maxWidth": 330,
+});
+
+        
+            
+                var html_a4f2dfddb450a85e996e5536658fb205 = $(`<div id="html_a4f2dfddb450a85e996e5536658fb205" style="width: 100.0%; height: 100.0%;">     <div style="width:280px;font-family:Arial,sans-serif;">          <h3 style="color:#2c5f8a;">             宝隆和(资江北路店2)         </h3>          <hr>          <b>门店编号：</b>SY011<br>          <b>代表美食：</b>暂无<br>          <b>美食类别：</b>暂无<br>          <b>所属区县：</b>北塔区<br>          <b>详细地址：</b>蔡锷路北141号<br>          <hr>          <b>纬度：</b>27.247336<br>          <b>经度：</b>111.450670<br>          <b>坐标系：</b>WGS-84<br>          <b>核验状态：</b>待核验<br>          <b>坐标来源：</b>360地图；邵阳市人民政府      </div>     </div>`)[0];
+                popup_964cf97c73933bf1d2035ca90a549646.setContent(html_a4f2dfddb450a85e996e5536658fb205);
+            
+        
+
+        marker_57b0ceb9da40aca1389635a0442bacec.bindPopup(popup_964cf97c73933bf1d2035ca90a549646)
+        ;
+
+        
+    
+    
+            marker_57b0ceb9da40aca1389635a0442bacec.bindTooltip(
+                `<div>
+                     宝隆和(资江北路店2)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_57b0ceb9da40aca1389635a0442bacec.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_57b0ceb9da40aca1389635a0442bacec.setIcon(icon_8d59299dba637dd2a27141a93099261b);
+            
+    
+            var marker_cbce4859f348ebb47014c099eed709cd = L.marker(
+                [27.265861556900223, 111.4517074128532],
+                {
+}
+            ).addTo(marker_cluster_18d42376fd76a750fd46fa21e7b20bc1);
+        
+    
+            var icon_58b2a144b74eefb8eda83d6176b69938 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "orange",
+  "iconColor": "white",
+  "icon": "cutlery",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_9855bf3b486c2d6427d941c641a48524 = L.popup({
+  "maxWidth": 330,
+});
+
+        
+            
+                var html_516693fecbb20899f47901cd12cfa740 = $(`<div id="html_516693fecbb20899f47901cd12cfa740" style="width: 100.0%; height: 100.0%;">     <div style="width:280px;font-family:Arial,sans-serif;">          <h3 style="color:#2c5f8a;">             苏记粉面(西湖北路店)         </h3>          <hr>          <b>门店编号：</b>SY012<br>          <b>代表美食：</b>暂无<br>          <b>美食类别：</b>暂无<br>          <b>所属区县：</b>北塔区<br>          <b>详细地址：</b>西湖北路世界钰园<br>          <hr>          <b>纬度：</b>27.265862<br>          <b>经度：</b>111.451707<br>          <b>坐标系：</b>WGS-84<br>          <b>核验状态：</b>待核验<br>          <b>坐标来源：</b>360地图；邵阳市人民政府      </div>     </div>`)[0];
+                popup_9855bf3b486c2d6427d941c641a48524.setContent(html_516693fecbb20899f47901cd12cfa740);
+            
+        
+
+        marker_cbce4859f348ebb47014c099eed709cd.bindPopup(popup_9855bf3b486c2d6427d941c641a48524)
+        ;
+
+        
+    
+    
+            marker_cbce4859f348ebb47014c099eed709cd.bindTooltip(
+                `<div>
+                     苏记粉面(西湖北路店)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_cbce4859f348ebb47014c099eed709cd.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_cbce4859f348ebb47014c099eed709cd.setIcon(icon_58b2a144b74eefb8eda83d6176b69938);
+            
+    
+            var marker_9c02a0050bdde53905a180aa1241103c = L.marker(
+                [26.750339, 110.628982],
+                {
+}
+            ).addTo(marker_cluster_18d42376fd76a750fd46fa21e7b20bc1);
+        
+    
+            var icon_c37f0c8e2e3346d3fdde44a76ac03100 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "orange",
+  "iconColor": "white",
+  "icon": "cutlery",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_c0921303471ba1477efb8bd3681475d5 = L.popup({
+  "maxWidth": 330,
+});
+
+        
+            
+                var html_dc8192f5d4984225637e663eb2602ff2 = $(`<div id="html_dc8192f5d4984225637e663eb2602ff2" style="width: 100.0%; height: 100.0%;">     <div style="width:280px;font-family:Arial,sans-serif;">          <h3 style="color:#2c5f8a;">             武城山庄         </h3>          <hr>          <b>门店编号：</b>SY020<br>          <b>代表美食：</b>暂无<br>          <b>美食类别：</b>暂无<br>          <b>所属区县：</b>武冈市<br>          <b>详细地址：</b>武冈市新东路南（武城山庄）<br>          <hr>          <b>纬度：</b>26.750339<br>          <b>经度：</b>110.628982<br>          <b>坐标系：</b>WGS-84<br>          <b>核验状态：</b>待核验<br>          <b>坐标来源：</b>电话邦；武冈市人民政府；美篇(武冈市餐饮行业协会)      </div>     </div>`)[0];
+                popup_c0921303471ba1477efb8bd3681475d5.setContent(html_dc8192f5d4984225637e663eb2602ff2);
+            
+        
+
+        marker_9c02a0050bdde53905a180aa1241103c.bindPopup(popup_c0921303471ba1477efb8bd3681475d5)
+        ;
+
+        
+    
+    
+            marker_9c02a0050bdde53905a180aa1241103c.bindTooltip(
+                `<div>
+                     武城山庄
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_9c02a0050bdde53905a180aa1241103c.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_9c02a0050bdde53905a180aa1241103c.setIcon(icon_c37f0c8e2e3346d3fdde44a76ac03100);
+            
+    
+            var marker_2ade8cbf5a01574f66c083e4ee18fd8b = L.marker(
+                [27.321666178185957, 111.46135517940125],
+                {
+}
+            ).addTo(marker_cluster_18d42376fd76a750fd46fa21e7b20bc1);
+        
+    
+            var icon_69934c0d58d09e6e53fee544a3484cdb = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "orange",
+  "iconColor": "white",
+  "icon": "cutlery",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_fb52a95d3e34eb8cadf091857b1dd7d4 = L.popup({
+  "maxWidth": 330,
+});
+
+        
+            
+                var html_03261c362c64efcea5e44ca4fe605885 = $(`<div id="html_03261c362c64efcea5e44ca4fe605885" style="width: 100.0%; height: 100.0%;">     <div style="width:280px;font-family:Arial,sans-serif;">          <h3 style="color:#2c5f8a;">             爱饭(新邵店)         </h3>          <hr>          <b>门店编号：</b>SY024<br>          <b>代表美食：</b>暂无<br>          <b>美食类别：</b>暂无<br>          <b>所属区县：</b>新邵县<br>          <b>详细地址：</b>新邵县酿溪镇栗山社区湾田广场步步高超市正门入口1层1008号西南方向40米<br>          <hr>          <b>纬度：</b>27.321666<br>          <b>经度：</b>111.461355<br>          <b>坐标系：</b>WGS-84<br>          <b>核验状态：</b>待核验<br>          <b>坐标来源：</b>360地图      </div>     </div>`)[0];
+                popup_fb52a95d3e34eb8cadf091857b1dd7d4.setContent(html_03261c362c64efcea5e44ca4fe605885);
+            
+        
+
+        marker_2ade8cbf5a01574f66c083e4ee18fd8b.bindPopup(popup_fb52a95d3e34eb8cadf091857b1dd7d4)
+        ;
+
+        
+    
+    
+            marker_2ade8cbf5a01574f66c083e4ee18fd8b.bindTooltip(
+                `<div>
+                     爱饭(新邵店)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_2ade8cbf5a01574f66c083e4ee18fd8b.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_2ade8cbf5a01574f66c083e4ee18fd8b.setIcon(icon_69934c0d58d09e6e53fee544a3484cdb);
+            
+    
+            var marker_d8570c8a5679c44339a89f2e34dabdba = L.marker(
+                [27.04879692517161, 110.58220594817142],
+                {
+}
+            ).addTo(marker_cluster_18d42376fd76a750fd46fa21e7b20bc1);
+        
+    
+            var icon_14bc5834498a3428773e66f274915ab0 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "orange",
+  "iconColor": "white",
+  "icon": "cutlery",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_75ffd4549ff08eee718e0591fa56b5ab = L.popup({
+  "maxWidth": 330,
+});
+
+        
+            
+                var html_331b254b2022333737011e778314372e = $(`<div id="html_331b254b2022333737011e778314372e" style="width: 100.0%; height: 100.0%;">     <div style="width:280px;font-family:Arial,sans-serif;">          <h3 style="color:#2c5f8a;">             背篓人家(洞口店)         </h3>          <hr>          <b>门店编号：</b>SY034<br>          <b>代表美食：</b>暂无<br>          <b>美食类别：</b>暂无<br>          <b>所属区县：</b>洞口县<br>          <b>详细地址：</b>梨园西路38号（维也纳酒店斜对面）<br>          <hr>          <b>纬度：</b>27.048797<br>          <b>经度：</b>110.582206<br>          <b>坐标系：</b>WGS-84<br>          <b>核验状态：</b>待核验<br>          <b>坐标来源：</b>携程；电话邦      </div>     </div>`)[0];
+                popup_75ffd4549ff08eee718e0591fa56b5ab.setContent(html_331b254b2022333737011e778314372e);
+            
+        
+
+        marker_d8570c8a5679c44339a89f2e34dabdba.bindPopup(popup_75ffd4549ff08eee718e0591fa56b5ab)
+        ;
+
+        
+    
+    
+            marker_d8570c8a5679c44339a89f2e34dabdba.bindTooltip(
+                `<div>
+                     背篓人家(洞口店)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_d8570c8a5679c44339a89f2e34dabdba.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_d8570c8a5679c44339a89f2e34dabdba.setIcon(icon_14bc5834498a3428773e66f274915ab0);
+            
+    
+            var marker_8ba92642780e604c5603c7797820dbd7 = L.marker(
+                [26.432446816992417, 110.82936747713818],
+                {
+}
+            ).addTo(marker_cluster_18d42376fd76a750fd46fa21e7b20bc1);
+        
+    
+            var icon_4578ae87d567e7a55a04c6ef8a3c6756 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "orange",
+  "iconColor": "white",
+  "icon": "cutlery",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_399b5d72611029879d4f158bd17da97c = L.popup({
+  "maxWidth": 330,
+});
+
+        
+            
+                var html_4315d93ea650ceccf65631b81e742cfd = $(`<div id="html_4315d93ea650ceccf65631b81e742cfd" style="width: 100.0%; height: 100.0%;">     <div style="width:280px;font-family:Arial,sans-serif;">          <h3 style="color:#2c5f8a;">             夫夷老街小吃特产城         </h3>          <hr>          <b>门店编号：</b>SY040<br>          <b>代表美食：</b>暂无<br>          <b>美食类别：</b>暂无<br>          <b>所属区县：</b>新宁县<br>          <b>详细地址：</b>S218（崀山大道）<br>          <hr>          <b>纬度：</b>26.432447<br>          <b>经度：</b>110.829367<br>          <b>坐标系：</b>WGS-84<br>          <b>核验状态：</b>待核验<br>          <b>坐标来源：</b>携程；Trip.com      </div>     </div>`)[0];
+                popup_399b5d72611029879d4f158bd17da97c.setContent(html_4315d93ea650ceccf65631b81e742cfd);
+            
+        
+
+        marker_8ba92642780e604c5603c7797820dbd7.bindPopup(popup_399b5d72611029879d4f158bd17da97c)
+        ;
+
+        
+    
+    
+            marker_8ba92642780e604c5603c7797820dbd7.bindTooltip(
+                `<div>
+                     夫夷老街小吃特产城
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_8ba92642780e604c5603c7797820dbd7.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_8ba92642780e604c5603c7797820dbd7.setIcon(icon_4578ae87d567e7a55a04c6ef8a3c6756);
+            
+    
+            marker_cluster_18d42376fd76a750fd46fa21e7b20bc1.addTo(map_4440f44df4a2603043fc6cb483872c46);
+        
+    
+            var layer_control_c6cc35b957c5c92849e7c53b9ce9538f_layers = {
+                base_layers : {
+                    "Esri\u8857\u9053\u5730\u56fe" : tile_layer_5da34a0973b444f109da982e8c0c62d2,
+                    "OpenStreetMap" : tile_layer_b7e79533fb936de5a8b1199f859f7a5f,
+                },
+                overlays :  {
+                    "\u7f8e\u98df\u95e8\u5e97" : marker_cluster_18d42376fd76a750fd46fa21e7b20bc1,
+                },
+            };
+            let layer_control_c6cc35b957c5c92849e7c53b9ce9538f = L.control.layers(
+                layer_control_c6cc35b957c5c92849e7c53b9ce9538f_layers.base_layers,
+                layer_control_c6cc35b957c5c92849e7c53b9ce9538f_layers.overlays,
+                {
+  "position": "topright",
+  "collapsed": false,
+  "autoZIndex": true,
+}
+            ).addTo(map_4440f44df4a2603043fc6cb483872c46);
+
+        
+    
+            map_4440f44df4a2603043fc6cb483872c46.fitBounds(
+                [[27.228646028154028, 111.42920720919646], [27.236750174674476, 111.46069807026434], [27.240817061282513, 111.45580730343579], [27.22441338260807, 111.43689668073085], [27.240048391813, 111.47438550747489], [27.247335516980527, 111.45066965681674], [27.265861556900223, 111.4517074128532], [26.750339, 110.628982], [27.321666178185957, 111.46135517940125], [27.04879692517161, 110.58220594817142], [26.432446816992417, 110.82936747713818]],
+                {}
+            );
+        
+</script>
+</html>

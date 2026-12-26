@@ -1,0 +1,9 @@
+# 核心运行时依赖（离线向量嵌入 + 数据加载）
+pandas>=2.0
+numpy>=1.24
+
+# 兼容旧版静态地图脚本（src/ 下的 folium 生成器）
+folium>=0.14
+
+# ---- 可选：接入开源嵌入模型（设置 FOODREC_EMBED_MODEL_DIR 后生效）----
+# sentence-transformers>=2.2
